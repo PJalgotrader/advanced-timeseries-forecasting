@@ -9,3 +9,4 @@ data/jena_climate_2009_2016.csv*
 # my working notes, kept on my machine only
 CLAUDE.md
 TRACKER.md
+lightning_logs/
