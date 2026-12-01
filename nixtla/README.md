@@ -149,8 +149,8 @@ the linear regression still wins.
 
 ## 5. Running it
 
-Setup changes every year, so the notebook does not explain it: watch the installation video for the current year
-(in the playlist above). In short, it needs Python with `statsforecast`, `mlforecast`, `neuralforecast`,
+Setup changes every year, so the notebook does not explain it: the step by step for Mac and Windows is in
+[`INSTALL.md`](INSTALL.md), and the installation video for the current year is in the playlist above. In short, it needs Python with `statsforecast`, `mlforecast`, `neuralforecast`,
 `utilsforecast` and `scikit-learn` (NeuralForecast brings PyTorch). On Google Colab, the notebook's install cell runs
 only there; restart the session after it (**Runtime → Restart session**). The first code cell prints the four
 package versions: compare them with "Tested with" in the [main README](../README.md#running-the-notebooks).

@@ -37,7 +37,7 @@ The models change from notebook to notebook. The steps do not.
 ## Running the notebooks
 
 Setup changes every year, so it is not written into the notebooks. Watch the setup video for the current year on the
-channel. In short, a notebook needs Python with `keras` and one of its backends (TensorFlow, PyTorch or JAX),
+channel. For the Nixtla notebook, the step by step for Mac and Windows is in [`nixtla/INSTALL.md`](nixtla/INSTALL.md). In short, a notebook needs Python with `keras` and one of its backends (TensorFlow, PyTorch or JAX),
 `numpy`, `pandas` and `matplotlib`. The second notebook is much faster with a GPU. The Nixtla notebook needs `statsforecast`, `mlforecast`, `neuralforecast`, `utilsforecast`, `scikit-learn` and PyTorch instead; on Colab, its install cell runs only there (restart the session after it). The folder's [README](nixtla/README.md) explains the three horizons, the Nixtla docs behind each, and the results.
 
 Every notebook prints its Keras version and backend in the first cell (the Nixtla notebook prints its four package versions). Compare it with this table:
@@ -46,6 +46,7 @@ Every notebook prints its Keras version and backend in the first cell (the Nixtl
 |---|---|---|---|---|
 | 2026-11-20 | 3.12 | 3.15.1 | TensorFlow 2.21 | notebooks 01 and 02; Linux (WSL), NVIDIA RTX 4070. Notebook 01 takes about 20 minutes on a CPU; notebook 02 about 4 hours on the GPU (10 runs per fast model, and its two slow models) |
 | 2026-11-30 | 3.12 | (not used) | PyTorch 2.15, CPU | `nixtla/01`: statsforecast 2.1.1, mlforecast 1.1.0, neuralforecast 3.4.0, utilsforecast 0.2.17, scikit-learn 1.9.1; Windows, CPU, about 2 minutes |
+| 2026-12-01 | 3.12 | (not used) | PyTorch 2.15, CPU | `nixtla/01`: the same versions; Mac (Apple Silicon), CPU, about 1 minute, with the two Mac lines in [`nixtla/INSTALL.md`](nixtla/INSTALL.md) |
 
 An earlier version of notebook 01 (before the three horizons) also ran unchanged on Keras 2.14 with TensorFlow 2.14
 (Python 3.10).
