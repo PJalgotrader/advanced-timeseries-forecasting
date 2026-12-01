@@ -17,7 +17,7 @@ code, short enough to read from top to bottom. More models are added as the seri
 |---|---|---|
 | `07-deep-sequence-models/` | `01_rnn_lstm_one_series.ipynb`: RNN and LSTM on one monthly series (airline passengers), at three horizons: one step ahead, multi-step, multi-output | [RNN and LSTM in Python: Forecasting a Time Series with Keras, Step by Step](https://youtu.be/X6PwdT5-V_Q) (Deep Forecasting, Module 7, part 4 of 5) |
 | `07-deep-sequence-models/` | `02_rnn_lstm_weather.ipynb`: dense, convolution, RNN, LSTM, GRU and bidirectional models on weather data with 14 features | [RNN vs LSTM vs GRU in Python: 7 Models on Real Weather Data in Keras](https://youtu.be/0fZhslU5JZQ) (Module 7, part 5 of 5) |
-| `nixtla/` | `01_nixtla_three_horizons.ipynb`: Nixtla's four packages (StatsForecast, MLForecast, NeuralForecast, utilsforecast) on the airline series: ARIMA, ETS, linear regression, random forest, MLP and LSTM, each at one step ahead, multi-step and multi-output | Nixtla walkthrough (Deep Forecasting 2027; link when it is public) |
+| `nixtla/` | `01_nixtla_three_horizons.ipynb`: Nixtla's four packages (StatsForecast, MLForecast, NeuralForecast, utilsforecast) on the airline series: ARIMA, ETS, linear regression, random forest, MLP and LSTM, each at one step ahead, multi-step and multi-output ([README](nixtla/README.md)) | Nixtla walkthrough (Deep Forecasting 2027; link when it is public) |
 
 The theory for both is in three videos: dense network vs RNN, the RNN, the LSTM.
 
@@ -38,7 +38,7 @@ The models change from notebook to notebook. The steps do not.
 
 Setup changes every year, so it is not written into the notebooks. Watch the setup video for the current year on the
 channel. In short, a notebook needs Python with `keras` and one of its backends (TensorFlow, PyTorch or JAX),
-`numpy`, `pandas` and `matplotlib`. The second notebook is much faster with a GPU. The Nixtla notebook needs `statsforecast`, `mlforecast`, `neuralforecast`, `utilsforecast`, `scikit-learn` and PyTorch instead; on Colab, its first code cell has the one install line to uncomment.
+`numpy`, `pandas` and `matplotlib`. The second notebook is much faster with a GPU. The Nixtla notebook needs `statsforecast`, `mlforecast`, `neuralforecast`, `utilsforecast`, `scikit-learn` and PyTorch instead; on Colab, its install cell runs only there (restart the session after it). The folder's [README](nixtla/README.md) explains the three horizons, the Nixtla docs behind each, and the results.
 
 Every notebook prints its Keras version and backend in the first cell (the Nixtla notebook prints its four package versions). Compare it with this table:
 
