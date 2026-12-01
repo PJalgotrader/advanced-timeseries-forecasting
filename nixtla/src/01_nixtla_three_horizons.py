@@ -26,9 +26,21 @@
 # | multi-step | a Ty = 1 model fed its own forecasts, 12 times | `forecast(h=12)`, `predict(h=12)`, `recurrent=True` (RNN, GRU, LSTM) or a loop |
 # | multi-output | a Ty = 12 model: the whole year in one shot | MLForecast `fit(max_horizon=12)`; NeuralForecast `h=12` |
 
+# %% [markdown]
+# **Running on Google Colab?** The next cell installs the four Nixtla packages there, and does nothing anywhere
+# else. On Colab, restart the session when it finishes (**Runtime → Restart session**), then carry on from the
+# cell after it. Anywhere else, set up the environment once (see the installation video) and skip it.
+
 # %%
-# On Colab, the Nixtla packages are not preinstalled: remove the # on the next line and run this cell once.
-# !pip install statsforecast mlforecast neuralforecast utilsforecast
+import sys
+
+if "google.colab" in sys.modules:   # Colab only: the Nixtla packages are not preinstalled there
+    # !pip install -q statsforecast mlforecast neuralforecast utilsforecast
+    print("Installed. Now restart the session (Runtime > Restart session) and run the next cell.")
+else:
+    print("Not on Colab: nothing to install here.")
+
+# %%
 import pandas as pd
 from statsforecast import StatsForecast
 from statsforecast.models import SeasonalNaive, AutoARIMA, AutoETS
