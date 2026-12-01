@@ -23,7 +23,7 @@
 # | Horizon | What it means | In Nixtla |
 # |---|---|---|
 # | one step ahead | each month of 1960 forecast from the real months before it; the model is trained once | `cross_validation(h=1, n_windows=12, step_size=1, refit=False)` |
-# | multi-step | a Ty = 1 model fed its own forecasts, 12 times | `forecast(h=12)`, `predict(h=12)`, `LSTM(recurrent=True)` or a loop |
+# | multi-step | a Ty = 1 model fed its own forecasts, 12 times | `forecast(h=12)`, `predict(h=12)`, `recurrent=True` (RNN, GRU, LSTM) or a loop |
 # | multi-output | a Ty = 12 model: the whole year in one shot | MLForecast `fit(max_horizon=12)`; NeuralForecast `h=12` |
 
 # %%
@@ -150,7 +150,7 @@ one_step = nf.cross_validation(df=df, n_windows=12, step_size=1, refit=False)
 score(one_step)
 
 # %%
-# multi-step, the LSTM: recurrent=True trains it on 1 month ahead and feeds each forecast back in, 12 times
+# multi-step, the LSTM: recurrent=True (RNN and GRU have it too) trains it on 1 month ahead and feeds each forecast back in, 12 times
 nf = NeuralForecast(models=[lstm(12, recurrent=True)], freq="MS")
 nf.fit(df=train)
 score(nf.predict())
@@ -171,6 +171,36 @@ score(history.tail(12).rename(columns={"y": "MLP"}))
 nf = NeuralForecast(models=[mlp(12), lstm(12)], freq="MS")
 nf.fit(df=train)
 score(nf.predict())
+
+# %% [markdown]
+# ## When a recursive network goes flat: detrend and deseasonalize
+#
+# The recursive LSTM above forecasts a nearly flat year: with a memory length of 12 months (`input_size`, Tx), fed its
+# own forecasts, it loses the season. A longer memory helps (24 months scored 8.2 percent in the video, over 10 runs),
+# but every extra month of memory costs a training window, and this series has only 132 months.
+#
+# So take away the trend and the season, let the network learn the change, and add them back afterwards. One
+# condition: `scaler_type="identity"`. NeuralForecast rescales every input window on its own, and a detrended,
+# deseasonalized series hovers around zero, so that rescaling breaks it.
+
+# %%
+d = df.copy()
+d["y"] = d["y"].diff(1).diff(12)                 # this month's change, minus the same change a year ago
+d = d.dropna()
+nf = NeuralForecast(models=[LSTM(h=12, input_size=12, encoder_hidden_size=64, recurrent=True, max_steps=500,
+                                 scaler_type="identity", random_seed=0)], freq="MS")
+nf.fit(df=d[d["ds"] < "1960-01-01"])
+change = nf.predict()["LSTM"].to_numpy()
+level = train["y"].tolist()                      # add the trend and the season back, month by month
+for c in change:
+    level.append(c + level[-1] + level[-12] - level[-13])
+detrended = test[["unique_id", "ds"]].assign(LSTM=level[-12:])
+score(detrended)
+
+# %% [markdown]
+# Honest note: on this same series, forecasting no change at all (each month's change equals the same change a year
+# ago) scores 4.8 percent for the year. The networks only just beat it, or not at all, and the linear regression with
+# 12 lags still wins.
 
 # %% [markdown]
 # ## Things to try (with an AI coding assistant, if you like)
