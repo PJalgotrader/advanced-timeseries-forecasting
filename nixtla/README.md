@@ -1,5 +1,7 @@
 # Nixtla in Python: one step, multi-step and multi-output
 
+**Nixtla documentation:** [nixtlaverse.nixtla.io](https://nixtlaverse.nixtla.io) · [StatsForecast](https://nixtlaverse.nixtla.io/statsforecast) · [MLForecast](https://nixtlaverse.nixtla.io/mlforecast) · [NeuralForecast](https://nixtlaverse.nixtla.io/neuralforecast) · [utilsforecast](https://nixtlaverse.nixtla.io/utilsforecast)
+
 One notebook, [`01_nixtla_three_horizons.ipynb`](01_nixtla_three_horizons.ipynb), runs Nixtla's forecasting
 libraries on one monthly series (airline passengers, 1949 to 1960) at the three forecast horizons of the series.
 Train on 132 months, up to December 1959; forecast the 12 months of 1960; score every model the same way (MAPE and
