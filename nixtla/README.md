@@ -18,6 +18,18 @@ MAE).
   the interactive tool on pedramjahangiry.com.
 - **Run it:** open the notebook and click its **Open in Colab** badge.
 
+## The cheat sheet: same word, different model
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="img/nixtla-cheat-sheet-navy.jpg">
+  <img src="img/nixtla-cheat-sheet-light.jpg" width="720" alt="Cheat sheet: one step ahead, multi-step and multi-output in StatsForecast, MLForecast and NeuralForecast, each drawn as the model it builds, with the word each package's docs use for it">
+</picture>
+
+MLForecast and NeuralForecast both call multi-output "direct", but one trains a separate model per step and the
+other trains one network with several outputs. And `h` lands in a different row depending on the package. The
+cheat sheet uses a 6-month horizon (h = 6) so it does not get mixed up with the 12-month input window (Tx = 12); the
+notebook forecasts the full year (h = 12). Sections 1 and 2 below explain every cell, with the Nixtla docs behind it.
+
 ---
 
 ## 1. The three horizons (Tx in, Ty out)
