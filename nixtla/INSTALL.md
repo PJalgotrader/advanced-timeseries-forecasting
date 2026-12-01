@@ -5,8 +5,8 @@ own computer. It takes about five minutes and 2 GB. Setup changes every year, so
 notebook.
 
 Tested on 2026-12-01 with Python 3.12: statsforecast 2.1.1, mlforecast 1.1.0, neuralforecast 3.4.0,
-utilsforecast 0.2.17, scikit-learn 1.9.1, PyTorch 2.15. The notebook ran from top to bottom on a Mac (Apple
-Silicon, CPU, about 1 minute, with the two Mac lines below) and on Windows (CPU, about 2 minutes). If something here
+utilsforecast 0.2.17, scikit-learn 1.9.1, PyTorch 2.15. The notebook runs from top to bottom on a Mac (Apple
+Silicon, CPU, about 1 minute) and on Windows (CPU, about 2 minutes). If something here
 no longer works, ask your coding agent to set it up (give it this file and your operating system).
 
 You need [Anaconda or Miniconda](https://www.anaconda.com/download) and a copy of this repository:
@@ -33,24 +33,15 @@ python -m ipykernel install --user --name nixtla --display-name "Python 3.12 (ni
 
 PyTorch comes with NeuralForecast. On a Mac the normal pip build is the right one: there is no separate PyTorch step.
 
-**Two lines the notebook needs on a Mac.** Without them it stops at the LSTM.
+**The notebook takes care of the Mac by itself.** On a Mac only, its imports cell sets two things, and without them
+it stops at the LSTM. Do the same in your own code:
 
-1. **One PyTorch thread.** PyTorch and scikit-learn each bring their own copy of OpenMP (the library that runs code
-   on several cores). In one notebook, the LSTM trained after the other models crashes the kernel. Add this line at
-   the top of the first code cell:
-
-   ```python
-   import torch; torch.set_num_threads(1)
-   ```
-
-2. **The LSTM on the CPU.** PyTorch cannot run `LSTM(recurrent=True)` on the Apple GPU (MPS): it stops with "LSTM
-   with projections is not currently supported with MPS". Add `accelerator="cpu"` to both `LSTM(...)` calls:
-
-   ```python
-   LSTM(accelerator="cpu", h=h, input_size=12, ...)
-   ```
-
-   The networks are small, so the CPU is fast enough.
+1. **One PyTorch thread:** `torch.set_num_threads(1)`. PyTorch and scikit-learn each bring their own copy of OpenMP
+   (the library that runs code on several cores). In one notebook, the LSTM trained after the other models crashes
+   the kernel.
+2. **The LSTM on the CPU:** `LSTM(..., accelerator="cpu")`. PyTorch cannot run `LSTM(recurrent=True)` on the Apple
+   GPU (MPS): it stops with "LSTM with projections is not currently supported with MPS". The networks are small, so
+   the CPU is fast enough.
 
 ---
 
@@ -81,7 +72,7 @@ pip install statsforecast mlforecast neuralforecast utilsforecast scikit-learn m
 python -m ipykernel install --user --name nixtla --display-name "Python 3.12 (nixtla)"
 ```
 
-The notebook runs on Windows as it is: no extra lines.
+The Mac lines in the notebook do nothing on Windows.
 
 ---
 
@@ -101,6 +92,5 @@ run it from top to bottom. The first code cell prints the four package versions:
 | Message | Fix |
 |---|---|
 | `ModuleNotFoundError: No module named ...` | The notebook is not using the environment: pick the **Python 3.12 (nixtla)** kernel |
-| The kernel dies at the LSTM (Mac) | Add `import torch; torch.set_num_threads(1)` to the first cell, restart the kernel |
-| `LSTM with projections is not currently supported with MPS` (Mac) | Add `accelerator="cpu"` to the LSTM |
+| The kernel dies at the LSTM, or `LSTM with projections is not currently supported with MPS` (Mac) | You skipped the imports cell or have an old copy of the notebook: `git pull`, restart the kernel, run from the top |
 | `torch.cuda.is_available()` is `False` on a PC with an NVIDIA card (Windows) | `pip uninstall torch -y`, then the PyTorch line above |

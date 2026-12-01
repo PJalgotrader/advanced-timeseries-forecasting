@@ -57,6 +57,13 @@ import statsforecast, mlforecast, neuralforecast, utilsforecast
 print("statsforecast", statsforecast.__version__, "| mlforecast", mlforecast.__version__,
       "| neuralforecast", neuralforecast.__version__, "| utilsforecast", utilsforecast.__version__)
 
+# On a Mac only (Colab, Windows and Linux are unchanged), two lines keep the LSTM from crashing:
+import sys, torch
+ON_MAC = sys.platform == "darwin"
+if ON_MAC:
+    torch.set_num_threads(1)                     # PyTorch and scikit-learn each bring their own OpenMP: one thread avoids the clash
+LSTM_DEVICE = "cpu" if ON_MAC else "auto"        # LSTM(recurrent=True) does not run on a Mac's GPU (MPS)
+
 # %% [markdown]
 # ## 1. The data: one long table, three columns
 #
@@ -154,7 +161,7 @@ def mlp(h):
 
 def lstm(h, recurrent=False):
     return LSTM(h=h, input_size=12, encoder_hidden_size=64, recurrent=recurrent, max_steps=500,
-                scaler_type="robust", random_seed=0)
+                scaler_type="robust", random_seed=0, accelerator=LSTM_DEVICE)
 
 # one step ahead: both networks with h = 1, and the same cross validation call
 nf = NeuralForecast(models=[mlp(1), lstm(1)], freq="MS")
@@ -200,7 +207,7 @@ d = df.copy()
 d["y"] = d["y"].diff(1).diff(12)                 # this month's change, minus the same change a year ago
 d = d.dropna()
 nf = NeuralForecast(models=[LSTM(h=12, input_size=12, encoder_hidden_size=64, recurrent=True, max_steps=500,
-                                 scaler_type="identity", random_seed=0)], freq="MS")
+                                 scaler_type="identity", random_seed=0, accelerator=LSTM_DEVICE)], freq="MS")
 nf.fit(df=d[d["ds"] < "1960-01-01"])
 change = nf.predict()["LSTM"].to_numpy()
 level = train["y"].tolist()                      # add the trend and the season back, month by month
