@@ -152,7 +152,8 @@ score(multi_output)
 # %% [markdown]
 # ## 4. NeuralForecast: deep learning
 #
-# `input_size` is Tx (12 months in) and `h` is Ty: the size of the network's last layer. A network starts from random
+# `input_size` is Tx (12 months in) and `h` is Ty: how many months the network forecasts at once. The MLP has `h` units
+# in its last layer. By default the LSTM has 1 unit there, used at each of the last `h` time steps. A network starts from random
 # weights, so change `random_seed` and run again: the video reports the middle of 10 runs.
 
 # %%
