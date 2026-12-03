@@ -40,7 +40,7 @@ notebook forecasts the full year (h = 12). Sections 1 and 2 below explain every 
 | Horizon | What it means | Error feedback | In Nixtla |
 |---|---|---|---|
 | **One step ahead** | each month of 1960 forecast from the **real** months before it | none | `cross_validation(h=1, n_windows=12, step_size=1, refit=False)` |
-| **Multi-step (recursive)** | a Ty = 1 model fed its **own forecasts**, 12 times | errors compound | StatsForecast `forecast(h=12)`, MLForecast `predict(h=12)`, `recurrent=True` (RNN, GRU, LSTM) or a loop (MLP) |
+| **Multi-step (recursive)** | a Ty = 1 model fed its **own forecasts**, 12 times | errors compound | StatsForecast `forecast(h=12)` (or `fit` then `predict(h=12)`), MLForecast `predict(h=12)`, `recurrent=True` (RNN, GRU, LSTM) or a loop (MLP) |
 | **Multi-output** | a Ty = 12 model: the whole year at once, from real data only | none | MLForecast `fit(max_horizon=12)`; NeuralForecast `h=12` |
 
 One step ahead is the easiest test: the model always sees the real past. You cannot deploy it for a whole year,
@@ -51,7 +51,7 @@ a horizon you cannot see.
 
 | | One step | Multi-step (recursive) | Multi-output |
 |---|---|---|---|
-| StatsForecast | ✅ `cross_validation` | ✅ the default: `forecast(h)` | ❌ no option (ARIMA and ETS step one model forward) |
+| StatsForecast | ✅ `cross_validation` | ✅ the default: `forecast(h)`, or `fit()` then `predict(h)` (same numbers) | ❌ no option (ARIMA and ETS step one model forward) |
 | MLForecast | ✅ `cross_validation` | ✅ the default: `fit()` then `predict(h)` | ✅ `fit(max_horizon=h)`: **h separate models** |
 | NeuralForecast | ✅ `cross_validation` | ✅ `recurrent=True` (RNN, GRU, LSTM); a loop for the MLP | ✅ `h=h`: **one network, h outputs** |
 
@@ -65,6 +65,30 @@ Both libraries call multi-output "direct", but they build it differently:
 | NeuralForecast (`h=12`, `recurrent=False`) | one network with 12 outputs, trained on all 12 together (the MLP has 12 units in its last layer; the LSTM has 1 unit there, used at each of the last 12 time steps) | 1 |
 
 Both are multi-output (Ty = 12): neither feeds a forecast back in.
+
+### How many models get trained
+
+With one series:
+
+| | StatsForecast | MLForecast | NeuralForecast |
+|---|---|---|---|
+| **One step** | 1 model, fit once | 1 model, fit once | 1 network (`h=1`), fit once |
+| **Multi-step** | 1 model, fit once | 1 model, fit once, its lags rolled forward | 1 network, fit once (`recurrent=True`, or an `h=1` MLP in a loop) |
+| **Multi-output** | not available | **h models**, one per step ahead | **1 network, h outputs** |
+
+- **One step trains once because of `refit=False`.** The model slides through the test set on the real values;
+  `refit=True` would retrain it at every window.
+- **Multi-step and multi-output differ in what the model learned to output, not in how often it is trained:** Ty = 1
+  reused h times with its own forecasts fed back, or Ty = h at once.
+- **StatsForecast: `forecast(df=df, h=6)` is `fit(df)` then `predict(h=6)` in one call**, with the same numbers.
+  `fit` + `predict` keeps the fitted models (`sf.fitted_`) so you can predict again without refitting; `forecast`
+  does not keep them, so it uses less memory on many series.
+- **The MLP has no `recurrent` switch, so multi-step is a loop:** an `h=1` MLP is fit once, predicts one month, that
+  forecast is appended to the history, and it predicts again (`multi_step_forecast` in `df_neuralforecast.py`).
+  `MLP(h=6)` is a different thing: multi-output, one network with 6 outputs.
+- **MLForecast's h models are per algorithm:** `max_horizon=6` with LinearRegression and XGBoost trains 12 models.
+- **Many series** (several `unique_id`s): StatsForecast fits one model per series; MLForecast and NeuralForecast
+  train one global model across all of them (h of them for MLForecast multi-output).
 
 ---
 
