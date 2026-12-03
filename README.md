@@ -2,12 +2,14 @@
 
 # Advanced Time Series Forecasting
 
-The code behind my video series on forecasting with machine learning and deep learning:
+The code and slides behind my video series on forecasting with machine learning and deep learning:
 **ML, deep learning & time series, explained visually.**
 
 Each notebook goes with one video. The videos explain the ideas with pictures; the notebooks are the same thing in
 code, short enough to read from top to bottom. More models are added as the series grows.
 
+- The course, module by module (videos, slides, notebooks, tools): https://pedramjahangiry.com/courses/advanced-time-series-forecasting.html
+- The playlist: https://www.youtube.com/playlist?list=PLG1FN7Dkkeu8
 - Videos: https://www.youtube.com/@pedramjahangiry
 - Interactive tools and 3D books: https://pedramjahangiry.com
 
@@ -20,9 +22,26 @@ code, short enough to read from top to bottom. More models are added as the seri
 | `06-deep-neural-networks/` | `01_dense_network_lags.ipynb`: a small dense network with 2 and with 12 lags, at three horizons, 10 runs each | the same video (Module 1, part 3 of 4) |
 | `07-deep-sequence-models/` | `01_rnn_lstm_one_series.ipynb`: RNN and LSTM on one monthly series (airline passengers), at three horizons: one step ahead, multi-step, multi-output | [RNN and LSTM in Python: Forecasting a Time Series with Keras, Step by Step](https://youtu.be/X6PwdT5-V_Q) (Deep Forecasting, Module 7, part 4 of 5) |
 | `07-deep-sequence-models/` | `02_rnn_lstm_weather.ipynb`: dense, convolution, RNN, LSTM, GRU and bidirectional models on weather data with 14 features | [RNN vs LSTM vs GRU in Python: 7 Models on Real Weather Data in Keras](https://youtu.be/0fZhslU5JZQ) (Module 7, part 5 of 5) |
-| `nixtla/` | `01_nixtla_three_horizons.ipynb`: Nixtla's four packages (StatsForecast, MLForecast, NeuralForecast, utilsforecast) on the airline series: ARIMA, ETS, linear regression, random forest, MLP and LSTM, each at one step ahead, multi-step and multi-output ([README](nixtla/README.md), [install on Mac or Windows](nixtla/INSTALL.md)) | [Nixtla in Python: StatsForecast, MLForecast and NeuralForecast (One-Step, Multi-Step, Multi-Output)](https://youtu.be/TisaPDvNDG0) (Deep Forecasting 2027), with [the installation](https://youtu.be/TaEf7fobYAQ) |
+| `nixtla/` | `01_nixtla_three_horizons.ipynb`: Nixtla's four packages (StatsForecast, MLForecast, NeuralForecast, utilsforecast) on the airline series: ARIMA, ETS, linear regression, random forest, MLP and LSTM, each at one step ahead, multi-step and multi-output ([README](nixtla/README.md), [install on Mac or Windows](nixtla/INSTALL.md)) | [Nixtla in Python: StatsForecast, MLForecast and NeuralForecast (One-Step, Multi-Step, Multi-Output)](https://youtu.be/TisaPDvNDG0) (an extra module), with [the installation](https://youtu.be/TaEf7fobYAQ) |
 
 The theory for the two Module 7 notebooks is in three videos: dense network vs RNN, the RNN, the LSTM.
+
+## Slides
+
+Every theory video has its slides as a PDF, in the `slides/` folder of its module: one page per picture, in the order
+the video draws it, and every page links to its moment in the video. Each module folder also has a README that lists
+its videos, slides and notebooks together ([Module 1](01-time-series-data-and-models/README.md),
+[Module 7](07-deep-sequence-models/README.md), [Nixtla](nixtla/README.md)).
+
+| Module | Part | Slides | Video |
+|---|---|---|---|
+| 1 | 1 | [Time series basics](01-time-series-data-and-models/slides/module-01-part-1-time-series-basics.pdf) | [Time Series Basics: Trend, Seasonality, ACF, PACF, Stationarity, Explained Visually](https://youtu.be/W0-jVcG94ws) |
+| 1 | 2 | [Forecasting strategies](01-time-series-data-and-models/slides/module-01-part-2-forecasting-strategies.pdf) | [Forecasting Strategies: One-Step, Multi-Step, Multi-Output, Explained Visually](https://youtu.be/VVd1EK2X7Kc) |
+| 1 | 3 | [ARIMA vs ML vs DL](01-time-series-data-and-models/slides/module-01-part-3-arima-vs-ml-vs-dl.pdf) | [ARIMA vs Machine Learning vs Deep Learning for Time Series, Explained Visually](https://youtu.be/C_mw76NR15I) |
+| 1 | 4 | [The random walk](01-time-series-data-and-models/slides/module-01-part-4-random-walk.pdf) | [Can a Model Predict Stock Prices? The Random Walk, Explained Visually](https://youtu.be/tA652W1Y84o) |
+| 7 | 1 | [Dense network vs RNN](07-deep-sequence-models/slides/module-07-part-1-dense-vs-rnn.pdf) | [Dense Network vs RNN for Time Series, Explained Visually](https://youtu.be/_yhw1uck6vc) |
+| 7 | 2 | [The RNN](07-deep-sequence-models/slides/module-07-part-2-rnn.pdf) | [RNN Explained Visually: Backpropagation Through Time and the Vanishing Gradient](https://youtu.be/TK9to_EfO3s) |
+| 7 | 3 | [The LSTM](07-deep-sequence-models/slides/module-07-part-3-lstm.pdf) | [LSTM Explained Visually: Gates, Cell State and the Vanishing Gradient](https://youtu.be/OackVDsytG4) |
 
 ## Every notebook follows the same six steps
 
