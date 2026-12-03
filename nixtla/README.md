@@ -14,8 +14,9 @@ MAE).
 | **NeuralForecast** | deep learning | MLP (a dense network), LSTM |
 | **utilsforecast** | the scorer and plots the other three share | |
 
-- **The video:** the Nixtla walkthrough and its installation video, in the
-  [Deep Forecasting 2027 playlist](https://www.youtube.com/playlist?list=PLG1FN7Dkkeu8).
+- **The videos:** [the walkthrough](https://youtu.be/TisaPDvNDG0) (every family at every horizon on the airline
+  series), [the installation](https://youtu.be/TaEf7fobYAQ) and [the cheat sheet, explained](https://youtu.be/Z4memzzEaWE),
+  in the [Deep Forecasting 2027 playlist](https://www.youtube.com/playlist?list=PLG1FN7Dkkeu8).
 - **Try it in your browser:** [One table, every horizon](https://pedramjahangiry.com/Interactive_tools/nixtla/one-table-every-horizon.html),
   the interactive tool on pedramjahangiry.com.
 - **Run it:** open the notebook and click its **Open in Colab** badge.

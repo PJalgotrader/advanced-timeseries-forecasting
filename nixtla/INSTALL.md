@@ -9,6 +9,8 @@ utilsforecast 0.2.17, scikit-learn 1.9.1, PyTorch 2.15. The notebook runs from t
 Silicon, CPU, about 1 minute) and on Windows (CPU, about 2 minutes). If something here
 no longer works, ask your coding agent to set it up (give it this file and your operating system).
 
+The same steps as a video: [How to Install Nixtla in Python](https://youtu.be/TaEf7fobYAQ).
+
 You need [Anaconda or Miniconda](https://www.anaconda.com/download) and a copy of this repository:
 
 ```bash
