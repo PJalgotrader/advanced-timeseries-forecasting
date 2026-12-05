@@ -1,0 +1,47 @@
+# One Python environment for every notebook in this repository.
+#
+#   uv sync                 the environment, in a .venv folder next to this file (PyTorch for the CPU; on a Mac it
+#                           uses the Mac's own GPU where a model supports it)
+#   uv sync --extra gpu     the same, with the PyTorch build for an NVIDIA graphics card (Windows or Linux)
+#
+# Step by step, with VS Code and Jupyter: 02-toolbox-and-python-setup/INSTALL-uv.md
+# With conda instead of uv:               02-toolbox-and-python-setup/INSTALL-conda.md
+
+[project]
+name = "advanced-timeseries-forecasting"
+version = "2027.1"
+description = "One Python environment for the Advanced Time Series Forecasting notebooks."
+requires-python = ">=3.13,<3.14"
+dependencies = [
+    "statsforecast",      # Nixtla: classical models (benchmarks, ETS, ARIMA)
+    "mlforecast",         # Nixtla: machine learning models on lags
+    "neuralforecast",     # Nixtla: deep learning models (brings PyTorch)
+    "utilsforecast",      # Nixtla: the scorer, the plots and the gap filler the other three share
+    "scikit-learn",
+    "lightgbm",
+    "statsmodels",        # ACF, PACF and the ADF test
+    "keras",              # Keras 3, run on PyTorch here: set KERAS_BACKEND=torch (see the Keras guide)
+    "matplotlib",
+    "jupyterlab",
+    "ipykernel",          # lets VS Code and Jupyter run notebooks in this environment
+    "ipywidgets",
+]
+
+[project.optional-dependencies]
+# Both extras ask for the same package. They exist so that the lock file can hold two builds of PyTorch:
+# the one from PyPI (the default, also what "cpu" gives) and the NVIDIA one ("gpu").
+cpu = ["torch"]
+gpu = ["torch"]
+
+[tool.uv]
+package = false                       # a folder of notebooks, not a package to build
+python-preference = "only-managed"    # uv downloads its own Python 3.13: nothing else on the computer is touched
+conflicts = [[{ extra = "cpu" }, { extra = "gpu" }]]
+
+[tool.uv.sources]
+torch = [{ index = "pytorch-gpu", extra = "gpu", marker = "sys_platform != 'darwin'" }]
+
+[[tool.uv.index]]
+name = "pytorch-gpu"
+url = "https://download.pytorch.org/whl/cu132"    # PyTorch built for CUDA 13.2
+explicit = true

@@ -18,11 +18,13 @@ code, short enough to read from top to bottom. More models are added as the seri
 | Folder | Notebook | Video |
 |---|---|---|
 | `01-time-series-data-and-models/` | `01_horizons_and_benchmarks.ipynb`: the simple benchmarks (mean, naive, drift, seasonal naive) and one linear model on lags, at three horizons | [Forecasting Strategies: One-Step, Multi-Step, Multi-Output, Explained Visually](https://youtu.be/VVd1EK2X7Kc) (Deep Forecasting, Module 1, part 2 of 4) |
+| `02-toolbox-and-python-setup/` | `01_time_series_basics_nixtla.ipynb`: the long table, frequency and gaps, log and Box-Cox, ACF and PACF, the ADF test and differencing, and a decomposition with MSTL, on airline passengers and Apple's price ([README](02-toolbox-and-python-setup/README.md)) | Time Series Analysis in Python with Nixtla: ACF, PACF, ADF Test, Box-Cox, Explained Visually (Module 2, part 6 of 7) |
+| `02-toolbox-and-python-setup/` | `02_benchmarks_and_scoring.ipynb`: the four benchmarks in StatsForecast, multi-step with `forecast`, one step ahead and five test years with `cross_validation`, the score with `evaluate` | Forecasting Benchmarks in Python: Naive, Seasonal Naive, Drift, Cross-Validation, Explained Visually (Module 2, part 7 of 7) |
 | `05-machine-learning-forecasting/` | `01_random_forest_lags.ipynb`: a random forest on a table of lags, at three horizons, and why it falls short until it sees the growth instead of the level | [ARIMA vs Machine Learning vs Deep Learning for Time Series, Explained Visually](https://youtu.be/C_mw76NR15I) (Module 1, part 3 of 4) |
 | `06-deep-neural-networks/` | `01_dense_network_lags.ipynb`: a small dense network with 2 and with 12 lags, at three horizons, 10 runs each | the same video (Module 1, part 3 of 4) |
 | `07-deep-sequence-models/` | `01_rnn_lstm_one_series.ipynb`: RNN and LSTM on one monthly series (airline passengers), at three horizons: one step ahead, multi-step, multi-output | [RNN and LSTM in Python: Forecasting a Time Series with Keras, Step by Step](https://youtu.be/X6PwdT5-V_Q) (Deep Forecasting, Module 7, part 4 of 5) |
 | `07-deep-sequence-models/` | `02_rnn_lstm_weather.ipynb`: dense, convolution, RNN, LSTM, GRU and bidirectional models on weather data with 14 features | [RNN vs LSTM vs GRU in Python: 7 Models on Real Weather Data in Keras](https://youtu.be/0fZhslU5JZQ) (Module 7, part 5 of 5) |
-| `nixtla/` | `01_nixtla_three_horizons.ipynb`: Nixtla's four packages (StatsForecast, MLForecast, NeuralForecast, utilsforecast) on the airline series: ARIMA, ETS, linear regression, random forest, MLP and LSTM, each at one step ahead, multi-step and multi-output ([README](nixtla/README.md), [install on Mac or Windows](nixtla/INSTALL.md)) | [Nixtla in Python: StatsForecast, MLForecast and NeuralForecast (One-Step, Multi-Step, Multi-Output)](https://youtu.be/TisaPDvNDG0) (an extra module), with [the installation](https://youtu.be/TaEf7fobYAQ) |
+| `nixtla/` | `01_nixtla_three_horizons.ipynb`: Nixtla's four packages (StatsForecast, MLForecast, NeuralForecast, utilsforecast) on the airline series: ARIMA, ETS, linear regression, random forest, MLP and LSTM, each at one step ahead, multi-step and multi-output ([README](nixtla/README.md), [install with uv or conda](nixtla/INSTALL.md)) | [Nixtla in Python: StatsForecast, MLForecast and NeuralForecast (One-Step, Multi-Step, Multi-Output)](https://youtu.be/TisaPDvNDG0) (Module 2, part 5 of 7), with [the installation](https://youtu.be/TaEf7fobYAQ) |
 
 The theory for the two Module 7 notebooks is in three videos: dense network vs RNN, the RNN, the LSTM.
 
@@ -31,7 +33,7 @@ The theory for the two Module 7 notebooks is in three videos: dense network vs R
 Every theory video has its slides as a PDF, in the `slides/` folder of its module: one page per picture, in the order
 the video draws it, and every page links to its moment in the video. Each module folder also has a README that lists
 its videos, slides and notebooks together ([Module 1](01-time-series-data-and-models/README.md),
-[Module 7](07-deep-sequence-models/README.md), [Nixtla](nixtla/README.md)).
+[Module 2](02-toolbox-and-python-setup/README.md), [Module 7](07-deep-sequence-models/README.md), [Nixtla](nixtla/README.md)).
 
 | Module | Part | Slides | Video |
 |---|---|---|---|
@@ -59,13 +61,19 @@ horizons and the benchmarks, with one small linear model.)
 
 ## Running the notebooks
 
-Setup changes every year, so it is not written into the notebooks. It lives next to them instead:
+Setup changes every year, so it is not written into the notebooks. It lives next to them instead. **One environment
+runs every notebook here** (Python 3.13; the packages are listed in `pyproject.toml`, their exact versions in `uv.lock`
+and `requirements.txt`):
 
-| Notebooks | Install on your computer |
+| Route | Guide |
 |---|---|
-| `nixtla/` | [`nixtla/INSTALL.md`](nixtla/INSTALL.md): one conda environment, step by step for Mac and Windows (NVIDIA GPU too) |
-| `01-time-series-data-and-models/`, `05-machine-learning-forecasting/`, `06-deep-neural-networks/` | any Python with `numpy`, `pandas`, `matplotlib` and `scikit-learn` |
-| `07-deep-sequence-models/` | the setup video for the current year on the channel |
+| **uv** (the main one): install uv, get this folder, `uv sync` | [`02-toolbox-and-python-setup/INSTALL-uv.md`](02-toolbox-and-python-setup/INSTALL-uv.md) |
+| **conda**: three lines, the same versions | [`02-toolbox-and-python-setup/INSTALL-conda.md`](02-toolbox-and-python-setup/INSTALL-conda.md) |
+| **Keras** on your own computer, for `07-deep-sequence-models/` (on the PyTorch backend) | [`02-toolbox-and-python-setup/INSTALL-keras.md`](02-toolbox-and-python-setup/INSTALL-keras.md) |
+| **Nixtla** in a project of your own | [`nixtla/INSTALL.md`](nixtla/INSTALL.md): uv first, then conda step by step for Mac and Windows (NVIDIA GPU too) |
+
+A smaller install also works for some folders: `01-time-series-data-and-models/`, `05-machine-learning-forecasting/`
+and `06-deep-neural-networks/` need only `numpy`, `pandas`, `matplotlib` and `scikit-learn`.
 
 No install at all: open a notebook on GitHub and click its **Open in Colab** badge. In short, a Module 7 notebook needs Python with `keras` and one of its backends (TensorFlow, PyTorch or JAX),
 `numpy`, `pandas` and `matplotlib`. Its second notebook is much faster with a GPU. The Nixtla notebook needs `statsforecast`, `mlforecast`, `neuralforecast`, `utilsforecast`, `scikit-learn` and PyTorch instead; on Colab, its install cell runs only there (restart the session after it). The folder's [README](nixtla/README.md) explains the three horizons, the Nixtla docs behind each, and the results.
@@ -78,6 +86,9 @@ Every Module 7 notebook prints its Keras version and backend in the first cell (
 | 2026-11-30 | 3.12 | (not used) | PyTorch 2.15, CPU | `nixtla/01`: statsforecast 2.1.1, mlforecast 1.1.0, neuralforecast 3.4.0, utilsforecast 0.2.17, scikit-learn 1.9.1; Windows, CPU, about 2 minutes |
 | 2026-12-01 | 3.12 | (not used) | PyTorch 2.15, CPU | `nixtla/01`: the same versions; Mac (Apple Silicon), CPU, about 1 minute (the saved outputs are from this run) |
 | 2026-12-02 | 3.12 | (not used) | (not used) | `01`, `05` and `06`: scikit-learn 1.9.1, numpy 2.5.3, pandas 3.0.5; Linux (WSL), CPU, under half a minute each |
+| 2026-12-04 | 3.13 | (not used) | (not used) | `02`, notebooks 01 and 02, in the uv environment: statsforecast 2.1.1, utilsforecast 0.2.17, coreforecast 0.0.20, statsmodels 0.15.0, pandas 2.3.3, numpy 2.5.5; Windows, CPU, under a minute each (the saved outputs are from this run) |
+| 2026-12-04 | 3.13 | (not used) | PyTorch 2.15, CPU | `nixtla/01` in the uv environment: runs from top to bottom unchanged; Windows, CPU, under 2 minutes (a check run: the saved outputs are still the Mac ones above) |
+| 2026-12-04 | 3.13 | 3.16.0 | PyTorch 2.15 (CUDA 13.2) | `07`, notebook 01, in the uv environment with `--extra gpu` and `KERAS_BACKEND=torch`: runs from top to bottom unchanged; Windows, NVIDIA RTX 4070, about 15 minutes. Its numbers were not compared with the TensorFlow run above, whose outputs are the saved ones |
 
 An earlier version of notebook 01 (before the three horizons) also ran unchanged on Keras 2.14 with TensorFlow 2.14
 (Python 3.10).
@@ -112,6 +123,8 @@ without touching the saved outputs. The banner is `assets/header/banner.html`, r
 ## Data
 
 - `data/airline_passengers.csv`: monthly international airline passengers, 1949 to 1960 (Box and Jenkins).
+- `data/apple_stock.csv`: Apple's daily closing price, adjusted for splits and dividends, 2018-01-02 to 2023-12-29
+  (1,509 trading days), downloaded from Yahoo Finance in September 2026 and kept as one fixed file.
 - Jena climate, 2009 to 2016 (Max Planck Institute for Biogeochemistry): downloaded by the weather notebook.
 
 ## Licence

@@ -1,13 +1,104 @@
-# Installing Nixtla on Mac and Windows
+# Installing Nixtla on your own computer
+
+Two routes. **uv** is the one for 2027: three lines, in a project of your own. **conda** is below it, step by step
+for Mac and Windows; it is the route the notebook's saved outputs were made with. Setup changes every year, so it
+lives here and not in the notebook.
+
+- **Following the course?** You already have Nixtla. The course environment
+  ([`02-toolbox-and-python-setup/INSTALL-uv.md`](../02-toolbox-and-python-setup/INSTALL-uv.md): `uv sync` in this
+  repository) includes all four packages and runs
+  [`01_nixtla_three_horizons.ipynb`](01_nixtla_three_horizons.ipynb) as it is.
+- **Rather not install anything?** Open the notebook on GitHub and click **Open in Colab**.
+
+If something here no longer works, ask your coding agent to set it up (give it this file and your operating system).
+
+---
+
+## With uv, in a project of your own
+
+Tested on 2026-12-04 on Windows 11 with uv 0.12.15: Python 3.13.5, statsforecast 2.1.1, mlforecast 1.1.0,
+neuralforecast 3.4.0, utilsforecast 0.2.17, PyTorch 2.15.0. Not run on a Mac yet. The same steps as a video:
+**How to Install Nixtla in Python with uv (2027 Setup)**, in the
+[Advanced Time Series Forecasting playlist](https://www.youtube.com/playlist?list=PLG1FN7Dkkeu8).
+
+Install uv first (one line; see [INSTALL-uv.md](../02-toolbox-and-python-setup/INSTALL-uv.md), step 1). Then:
+
+```bash
+uv init --python 3.13 my-forecasts
+cd my-forecasts
+uv add statsforecast mlforecast neuralforecast utilsforecast
+```
+
+`uv init` creates the project folder (`my-forecasts` is only a name). `uv add` downloads the four packages, with
+PyTorch for NeuralForecast, creates the environment in `.venv` (about 1.1 GB) and writes the exact versions into
+`uv.lock`. Keep the folder outside OneDrive, iCloud and Google Drive.
+
+Run your code in that environment:
+
+```bash
+uv run my_script.py
+```
+
+For notebooks, add the kernel package the same way, then pick the `.venv` environment in VS Code's kernel picker
+(**Python Environments**):
+
+```bash
+uv add --dev ipykernel
+```
+
+Check it:
+
+```bash
+uv run python -c "import statsforecast, mlforecast, neuralforecast, utilsforecast, torch; print(torch.__version__, torch.cuda.is_available())"
+```
+
+### NVIDIA graphics card (Windows or Linux)
+
+On Windows, `uv add` gives you the PyTorch build for the CPU. For the small models of this course that is fine. To
+use your own NVIDIA card, tell uv where the other build lives. Open `pyproject.toml` in your project and add these
+lines at the end:
+
+```toml
+[tool.uv.sources]
+torch = { index = "pytorch-cu132" }
+
+[[tool.uv.index]]
+name = "pytorch-cu132"
+url = "https://download.pytorch.org/whl/cu132"
+explicit = true
+```
+
+Then:
+
+```bash
+uv add torch
+```
+
+uv swaps `torch 2.15.0` for `torch 2.15.0+cu132`, and the check line above now ends in `True`. You do not need the
+CUDA Toolkit, only an up-to-date NVIDIA driver (`nvidia-smi` shows it). `cu132` is the CUDA 13.2 build that was
+tested; the selector at [pytorch.org](https://pytorch.org/get-started/locally/) names the one for your driver.
+
+The short form, `uv add torch --index https://download.pytorch.org/whl/cu132`, does **not** work: uv then looks for
+every package on that index and finds no solution. The `explicit = true` line is what keeps the index for PyTorch only.
+
+### Google Colab
+
+One cell, with the names you need. No restart was needed when this was tested (2026-12-04):
+
+```python
+%pip install -q statsforecast utilsforecast
+```
+
+---
+
+## With conda
 
 One conda environment, `nixtla`, runs [`01_nixtla_three_horizons.ipynb`](01_nixtla_three_horizons.ipynb) on your
-own computer. It takes about five minutes and 2 GB. Setup changes every year, so it lives here and not in the
-notebook.
+own computer. It takes about five minutes and 2 GB.
 
 Tested on 2026-12-01 with Python 3.12: statsforecast 2.1.1, mlforecast 1.1.0, neuralforecast 3.4.0,
 utilsforecast 0.2.17, scikit-learn 1.9.1, PyTorch 2.15. The notebook runs from top to bottom on a Mac (Apple
-Silicon, CPU, about 1 minute) and on Windows (CPU, about 2 minutes). If something here
-no longer works, ask your coding agent to set it up (give it this file and your operating system).
+Silicon, CPU, about 1 minute) and on Windows (CPU, about 2 minutes).
 
 The same steps as a video: [How to Install Nixtla in Python](https://youtu.be/TaEf7fobYAQ).
 
@@ -17,12 +108,11 @@ You need [Anaconda or Miniconda](https://www.anaconda.com/download) and a copy o
 git clone https://github.com/PJalgotrader/advanced-timeseries-forecasting.git
 ```
 
-Clone it outside OneDrive, iCloud or Google Drive folders. Rather not install anything? Open the notebook on GitHub,
-click **Open in Colab**, run its install cell, then **Runtime → Restart session**.
+Clone it outside OneDrive, iCloud or Google Drive folders.
 
 ---
 
-## Mac (Apple Silicon or Intel)
+### Mac (Apple Silicon or Intel)
 
 Open **Terminal**.
 
@@ -47,7 +137,7 @@ it stops at the LSTM. Do the same in your own code:
 
 ---
 
-## Windows
+### Windows
 
 Open **Anaconda Prompt** from the Start menu.
 
@@ -78,7 +168,7 @@ The Mac lines in the notebook do nothing on Windows.
 
 ---
 
-## Check it and run the notebook (Mac and Windows)
+### Check it and run the notebook (Mac and Windows)
 
 ```bash
 python -c "import statsforecast, mlforecast, neuralforecast, utilsforecast, torch; print(torch.__version__, torch.cuda.is_available())"
@@ -89,7 +179,7 @@ python -c "import statsforecast, mlforecast, neuralforecast, utilsforecast, torc
 Open `nixtla/01_nixtla_three_horizons.ipynb` in VS Code or Jupyter, pick the kernel **Python 3.12 (nixtla)**, and
 run it from top to bottom. The first code cell prints the four package versions: compare them with the ones above.
 
-## When something goes wrong
+## When something goes wrong (conda route)
 
 | Message | Fix |
 |---|---|
