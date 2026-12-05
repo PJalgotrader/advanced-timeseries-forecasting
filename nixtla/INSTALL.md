@@ -31,7 +31,8 @@ the files already downloaded.
 ## With uv, in a project of your own
 
 Tested on 2026-12-04 on Windows 11 with uv 0.12.15: Python 3.13.5, statsforecast 2.1.1, mlforecast 1.1.0,
-neuralforecast 3.4.0, utilsforecast 0.2.17, PyTorch 2.15.0. Not run on a Mac yet. The same steps as a video:
+neuralforecast 3.4.0, utilsforecast 0.2.17, PyTorch 2.15.0. Also run on two Macs on 2026-12-05 (Apple M4 and M1 Pro,
+macOS 27): the same lines, the same versions of the four packages and PyTorch. The same steps as a video:
 **How to Install Nixtla in Python with uv (2027 Setup)**, in the
 [Advanced Time Series Forecasting playlist](https://www.youtube.com/playlist?list=PLG1FN7Dkkeu8).
 
@@ -126,7 +127,10 @@ Clone it outside OneDrive, iCloud or Google Drive folders.
 
 ---
 
-### Mac (Apple Silicon or Intel)
+### Mac (Apple Silicon)
+
+Tested on Apple chips only. For a Mac with an Intel chip, PyTorch's last build is version 2.2.2, and these steps
+were not tested with it: use Colab there.
 
 Open **Terminal**.
 

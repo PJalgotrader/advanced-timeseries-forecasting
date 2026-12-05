@@ -8,8 +8,9 @@ The Keras notebooks of this course (Module 7 so far) run on **Google Colab** wit
 This page is for running them on your own computer instead.
 
 **Tested on 2026-12-04** on Windows 11 with an NVIDIA RTX 4070: Keras 3.16.0 on PyTorch 2.15.0 (`+cu132`), Python
-3.13. I have not run this on a Mac yet. If a step no longer works on your machine, give this file to an AI coding
-assistant together with your operating system.
+3.13. On a Mac (Apple M4 and M1 Pro, 2026-12-05) Keras 3.16.0 imports on PyTorch and trains a small network; the
+Module 7 notebooks themselves were not run there. If a step no longer works on your machine, give this file to an AI
+coding assistant together with your operating system.
 
 ## What a backend is
 

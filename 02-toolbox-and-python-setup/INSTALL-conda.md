@@ -5,8 +5,10 @@ install the same exact versions: `requirements.txt` is written from the same loc
 
 **Tested on 2026-12-04** on Windows 11 with conda 23.11: Python 3.13, statsforecast 2.1.1, mlforecast 1.1.0,
 neuralforecast 3.4.0, utilsforecast 0.2.17, scikit-learn 1.9.1, lightgbm 4.7.0, statsmodels 0.15.0, PyTorch 2.15.0,
-Keras 3.16.0. I have not run this route on a Mac yet. If a step no longer works on your machine, give this file to
-an AI coding assistant together with your operating system.
+Keras 3.16.0. **Also run on a Mac on 2026-12-05** (Apple M1 Pro, macOS 27, Anaconda): the three lines took 76
+seconds and the packages import. The Mac notes at the end of [INSTALL-uv.md](INSTALL-uv.md) (`libomp` for LightGBM,
+Intel chips) hold for this route too. If a step no longer works on your machine, give this file to an AI coding
+assistant together with your operating system.
 
 You need [Anaconda or Miniconda](https://www.anaconda.com/download) and a copy of this repository (the green
 **Code** button on GitHub → **Download ZIP**, or `git clone`). Keep the folder outside OneDrive, iCloud and Google

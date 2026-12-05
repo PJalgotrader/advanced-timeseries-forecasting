@@ -89,6 +89,7 @@ Every Module 7 notebook prints its Keras version and backend in the first cell (
 | 2026-12-04 | 3.13 | (not used) | (not used) | `02`, notebooks 01 and 02, in the uv environment: statsforecast 2.1.1, utilsforecast 0.2.17, coreforecast 0.0.20, statsmodels 0.15.0, pandas 2.3.3, numpy 2.5.5; Windows, CPU, under a minute each (the saved outputs are from this run) |
 | 2026-12-04 | 3.13 | (not used) | PyTorch 2.15, CPU | `nixtla/01` in the uv environment: runs from top to bottom unchanged; Windows, CPU, under 2 minutes (a check run: the saved outputs are still the Mac ones above) |
 | 2026-12-04 | 3.13 | 3.16.0 | PyTorch 2.15 (CUDA 13.2) | `07`, notebook 01, in the uv environment with `--extra gpu` and `KERAS_BACKEND=torch`: runs from top to bottom unchanged; Windows, NVIDIA RTX 4070, about 15 minutes. Its numbers were not compared with the TensorFlow run above, whose outputs are the saved ones |
+| 2026-12-05 | 3.13 | (not used) | (not used) | `02`, notebooks 01 and 02, in the uv environment on two Macs (Apple M4 and M1 Pro, macOS 27): the same versions, and the videos' numbers come out the same; CPU, under 10 seconds each (a check run: the saved outputs are still the Windows ones above) |
 
 An earlier version of notebook 01 (before the three horizons) also ran unchanged on Keras 2.14 with TensorFlow 2.14
 (Python 3.10).
