@@ -11,7 +11,7 @@ from urllib.parse import quote
 REPO = "PJalgotrader/advanced-timeseries-forecasting"
 MARK = "<!-- notebook-header -->"
 BANNER = f"https://raw.githubusercontent.com/{REPO}/main/assets/header/banner.png?v=2"   # raise v after changing the banner, so browsers fetch the new one
-PLAYLIST = "https://www.youtube.com/playlist?list=PLG1FN7Dkkeu8"   # Deep Forecasting 2027
+PLAYLIST = "https://www.youtube.com/playlist?list=PLG1FN7Dkkeu8"   # Advanced Time Series Forecasting
 
 
 def badge(label, logo, url, gold=False):
@@ -24,7 +24,7 @@ def header(nb_path, video):
     colab = f"https://colab.research.google.com/github/{REPO}/blob/main/{quote(nb_path)}"
     badges = " ".join([
         badge("Watch the video", "youtube", video, gold=True),
-        badge("Deep Forecasting 2027", "youtube", PLAYLIST),
+        badge("Advanced Time Series Forecasting", "youtube", PLAYLIST),
         badge("pedramjahangiry.com", "googlechrome", "https://pedramjahangiry.com"),
         badge("Newsletter", "substack", "https://pedramjahangiry.com/newsletter.html"),
         badge("YouTube", "youtube", "https://www.youtube.com/@pedramjahangiry"),
