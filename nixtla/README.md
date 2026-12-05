@@ -15,7 +15,7 @@ MAE).
 | **utilsforecast** | the scorer and plots the other three share | |
 
 - **The videos:** [the walkthrough](https://youtu.be/TisaPDvNDG0) (every family at every horizon on the airline
-  series), [the installation](https://youtu.be/TaEf7fobYAQ) and [the cheat sheet, explained](https://youtu.be/Z4memzzEaWE),
+  series), [the installation](https://youtu.be/TaEf7fobYAQ) and the cheat sheet, explained (a new cut is coming),
   in the [Advanced Time Series Forecasting playlist](https://www.youtube.com/playlist?list=PLG1FN7Dkkeu8).
 - **Try it in your browser:** [One table, every horizon](https://pedramjahangiry.com/Interactive_tools/nixtla/one-table-every-horizon.html),
   the interactive tool on pedramjahangiry.com.
