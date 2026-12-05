@@ -115,7 +115,7 @@ Tested on 2026-12-01 with Python 3.12: statsforecast 2.1.1, mlforecast 1.1.0, ne
 utilsforecast 0.2.17, scikit-learn 1.9.1, PyTorch 2.15. The notebook runs from top to bottom on a Mac (Apple
 Silicon, CPU, about 1 minute) and on Windows (CPU, about 2 minutes).
 
-The same steps as a video: [How to Install Nixtla in Python](https://youtu.be/TaEf7fobYAQ).
+The same steps as a video: [Install Nixtla with uv: StatsForecast, MLForecast, NeuralForecast (2027 Setup)](https://youtu.be/OGGG62atn_4) (Module 2, Part 3; uv first, then conda side by side).
 
 You need [Anaconda or Miniconda](https://www.anaconda.com/download) and a copy of this repository:
 

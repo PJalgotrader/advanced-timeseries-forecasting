@@ -3,7 +3,7 @@
 One environment runs every notebook in this repository. It takes three steps: install uv, get this folder, run one
 command. Setup changes every year, so it lives here and not in the notebooks.
 
-The same steps as a video: **Python Setup for Time Series Forecasting (2027 Setup)**, in the
+The same steps as a video: [Python Setup for Forecasting: uv, conda, VS Code and Jupyter (2027 Setup)](https://youtu.be/sC9De8IzuVU), in the
 [Advanced Time Series Forecasting playlist](https://www.youtube.com/playlist?list=PLG1FN7Dkkeu8).
 Prefer conda? Use [INSTALL-conda.md](INSTALL-conda.md). Nothing to install at all? Every notebook has an
 **Open in Colab** badge at its top.

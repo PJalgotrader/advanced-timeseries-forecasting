@@ -15,8 +15,8 @@ MAE).
 | **utilsforecast** | the scorer and plots the other three share | |
 
 - **The videos:** [the walkthrough](https://youtu.be/TisaPDvNDG0) (every family at every horizon on the airline
-  series), [the installation](https://youtu.be/TaEf7fobYAQ) and the cheat sheet, explained (a new cut is coming),
-  in the [Advanced Time Series Forecasting playlist](https://www.youtube.com/playlist?list=PLG1FN7Dkkeu8).
+  series), [the installation with uv](https://youtu.be/OGGG62atn_4) and [the cheat sheet, explained](https://youtu.be/mArRpPLPaz8)
+  (Module 2, Parts 5, 3 and 6), in the [Advanced Time Series Forecasting playlist](https://www.youtube.com/playlist?list=PLG1FN7Dkkeu8).
 - **Try it in your browser:** [One table, every horizon](https://pedramjahangiry.com/Interactive_tools/nixtla/one-table-every-horizon.html),
   the interactive tool on pedramjahangiry.com.
 - **Run it:** open the notebook and click its **Open in Colab** badge.
@@ -144,7 +144,7 @@ brackets); everything else gives the same number on every run.
 
 | Model | One step | Multi-step | Multi-output |
 |---|---|---|---|
-| Seasonal naive (the benchmark) | 10.0 | 10.0 | — |
+| Seasonal naive (the benchmark) | 10.0 | 10.0 | - |
 | AutoARIMA | 3.5 | 4.2 | not available |
 | AutoETS | 4.4 | 7.2 | not available |
 | Linear regression, lags 1 to 12 | 3.4 | 3.7 | **2.6** |

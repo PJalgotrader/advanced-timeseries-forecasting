@@ -6,16 +6,18 @@ module reuses.
 
 | Part | Video | Slides | Notebook or guide |
 |---|---|---|---|
-| 1 | Python Libraries for Time Series Forecasting: Nixtla & Keras, Explained Visually | | |
-| 2 | Python Setup for Forecasting: uv, conda, VS Code and Jupyter (2027 Setup) | | [`INSTALL-uv.md`](INSTALL-uv.md), [`INSTALL-conda.md`](INSTALL-conda.md) |
-| 3 | Install Nixtla with uv: StatsForecast, MLForecast, NeuralForecast (2027 Setup) | | [`nixtla/INSTALL.md`](../nixtla/INSTALL.md) |
-| 4 | Keras on Google Colab: GPU Runtime and Backend (2027 Setup) | | [`INSTALL-keras.md`](INSTALL-keras.md) |
-| 5 | [Nixtla in Python: StatsForecast, MLForecast, NeuralForecast at Three Horizons](https://youtu.be/TisaPDvNDG0) | | [`01_nixtla_three_horizons.ipynb`](../nixtla/01_nixtla_three_horizons.ipynb) ([README](../nixtla/README.md)) |
-| 6 | StatsForecast vs MLForecast vs NeuralForecast: Horizons Explained Visually | | [the cheat sheet](../nixtla/README.md#the-cheat-sheet-same-word-different-model) |
-| 7 | Time Series Analysis in Python: ACF, PACF, ADF Test, Box-Cox, Explained Visually | | [`01_time_series_basics_nixtla.ipynb`](01_time_series_basics_nixtla.ipynb) |
-| 8 | Naive Forecast and Time Series Cross-Validation in Python, Explained Visually | | [`02_benchmarks_and_scoring.ipynb`](02_benchmarks_and_scoring.ipynb) |
+| 1 | [Python Libraries for Time Series Forecasting: Nixtla & Keras, Explained Visually](https://youtu.be/2-WtfeNgTV0) | [PDF](slides/module-02-part-1-toolbox.pdf) |  |
+| 2 | [Python Setup for Forecasting: uv, conda, VS Code and Jupyter (2027 Setup)](https://youtu.be/sC9De8IzuVU) | [PDF](slides/module-02-part-2-python-setup.pdf) | [`INSTALL-uv.md`](INSTALL-uv.md), [`INSTALL-conda.md`](INSTALL-conda.md) |
+| 3 | [Install Nixtla with uv: StatsForecast, MLForecast, NeuralForecast (2027 Setup)](https://youtu.be/OGGG62atn_4) | [PDF](slides/module-02-part-3-install-nixtla.pdf) | [`nixtla/INSTALL.md`](../nixtla/INSTALL.md) |
+| 4 | [Keras on Google Colab: GPU Runtime and Backend (2027 Setup)](https://youtu.be/WrWQkIySxSg) | [PDF](slides/module-02-part-4-keras-on-colab.pdf) | [`INSTALL-keras.md`](INSTALL-keras.md) |
+| 5 | [Nixtla in Python: StatsForecast, MLForecast, NeuralForecast at Three Horizons](https://youtu.be/TisaPDvNDG0) | [PDF](slides/module-02-part-5-nixtla-walkthrough.pdf) | [`01_nixtla_three_horizons.ipynb`](../nixtla/01_nixtla_three_horizons.ipynb) ([README](../nixtla/README.md)) |
+| 6 | [StatsForecast vs MLForecast vs NeuralForecast: Horizons Explained Visually](https://youtu.be/mArRpPLPaz8) | [PDF](slides/module-02-part-6-nixtla-cheat-sheet.pdf) | [the cheat sheet](../nixtla/README.md#the-cheat-sheet-same-word-different-model) |
+| 7 | [Time Series Analysis in Python: ACF, PACF, ADF Test, Box-Cox, Explained Visually](https://youtu.be/wc0hSW5wao4) | [PDF](slides/module-02-part-7-time-series-basics-python.pdf) | [`01_time_series_basics_nixtla.ipynb`](01_time_series_basics_nixtla.ipynb) |
+| 8 | [Naive Forecast and Time Series Cross-Validation in Python, Explained Visually](https://youtu.be/w9d9c7GiCCw) | [PDF](slides/module-02-part-8-benchmarks.pdf) | [`02_benchmarks_and_scoring.ipynb`](02_benchmarks_and_scoring.ipynb) |
+| Short | [Python setup for forecasting in 2027: one command](https://youtube.com/shorts/rveuZ5fMQe0) | | |
 
-The videos are in the [Advanced Time Series Forecasting playlist](https://www.youtube.com/playlist?list=PLG1FN7Dkkeu8).
+**The slides** have one page per picture, in the order the video draws it, and every page links to its moment in the
+video. The videos are in the [Advanced Time Series Forecasting playlist](https://www.youtube.com/playlist?list=PLG1FN7Dkkeu8).
 **Each notebook** opens in Google Colab from the button at its top.
 
 ## The toolbox, in one table
