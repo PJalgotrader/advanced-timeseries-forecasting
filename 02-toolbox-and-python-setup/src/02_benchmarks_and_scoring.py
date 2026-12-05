@@ -11,8 +11,8 @@
 # %% [markdown]
 # # Benchmarks and scoring with StatsForecast
 #
-# The code for the video **"Forecasting Benchmarks in Python: Naive, Seasonal Naive, Drift, Cross-Validation"**
-# (Advanced Time Series Forecasting, Module 2, part 7). The ideas are drawn in Module 1, part 2: the four benchmarks,
+# The code for the video **"Naive Forecast and Time Series Cross-Validation in Python"**
+# (Advanced Time Series Forecasting, Module 2, part 8). The ideas are drawn in Module 1, part 2: the four benchmarks,
 # and the difference between one step ahead and multi-step.
 #
 # A benchmark is a forecast that costs nothing. Every model in this course has to beat one before it is worth

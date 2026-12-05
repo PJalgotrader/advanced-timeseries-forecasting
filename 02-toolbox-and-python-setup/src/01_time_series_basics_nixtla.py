@@ -11,8 +11,8 @@
 # %% [markdown]
 # # Time series basics in Python, with Nixtla
 #
-# The code for the video **"Time Series Analysis in Python with Nixtla: ACF, PACF, ADF Test, Box-Cox"** (Advanced
-# Time Series Forecasting, Module 2, part 6). The ideas themselves (trend, seasonality, ACF, PACF, stationarity) are
+# The code for the video **"Time Series Analysis in Python: ACF, PACF, ADF Test, Box-Cox"** (Advanced
+# Time Series Forecasting, Module 2, part 7). The ideas themselves (trend, seasonality, ACF, PACF, stationarity) are
 # drawn in Module 1, part 1. This notebook does the same things in code, on the same two series: monthly airline
 # passengers and Apple's daily price.
 #
