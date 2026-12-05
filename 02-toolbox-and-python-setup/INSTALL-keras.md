@@ -2,7 +2,7 @@
 
 The Keras notebooks of this course (Module 7 so far) run on **Google Colab** with nothing to install: click the
 **Open in Colab** badge at the top of a notebook, then **Runtime → Change runtime type → T4 GPU**. That is the video
-[Keras on Google Colab: GPU Runtime and Backend (2027 Setup)](https://youtu.be/WrWQkIySxSg), in the
+Keras on Google Colab: GPU Runtime and Backend (2027 Setup) (coming soon), in the
 [Advanced Time Series Forecasting playlist](https://www.youtube.com/playlist?list=PLG1FN7Dkkeu8).
 
 This page is for running them on your own computer instead.

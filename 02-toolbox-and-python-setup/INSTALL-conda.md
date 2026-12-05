@@ -1,7 +1,7 @@
 # Python setup with conda (the 2027 setup)
 
 The same environment as [INSTALL-uv.md](INSTALL-uv.md), made with conda instead of uv. Three lines. The video
-[Python Setup for Forecasting: uv, conda, VS Code and Jupyter (2027 Setup)](https://youtu.be/sC9De8IzuVU) shows both routes. Both routes
+Python Setup for Forecasting: uv, conda, VS Code and Jupyter (2027 Setup) (coming soon) shows both routes. Both routes
 install the same exact versions: `requirements.txt` is written from the same lock file uv reads.
 
 **Tested on 2026-12-04** on Windows 11 with conda 23.11: Python 3.13, statsforecast 2.1.1, mlforecast 1.1.0,

@@ -14,8 +14,8 @@ MAE).
 | **NeuralForecast** | deep learning | MLP (a dense network), LSTM |
 | **utilsforecast** | the scorer and plots the other three share | |
 
-- **The videos:** [the walkthrough](https://youtu.be/TisaPDvNDG0) (every family at every horizon on the airline
-  series), [the installation with uv](https://youtu.be/OGGG62atn_4) and [the cheat sheet, explained](https://youtu.be/mArRpPLPaz8)
+- **The videos:** the walkthrough (coming soon) (every family at every horizon on the airline
+  series), the installation with uv (coming soon) and the cheat sheet, explained (coming soon)
   (Module 2, Parts 5, 3 and 6), in the [Advanced Time Series Forecasting playlist](https://www.youtube.com/playlist?list=PLG1FN7Dkkeu8).
 - **Try it in your browser:** [One table, every horizon](https://pedramjahangiry.com/Interactive_tools/nixtla/one-table-every-horizon.html),
   the interactive tool on pedramjahangiry.com.
