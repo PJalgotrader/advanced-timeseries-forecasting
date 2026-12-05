@@ -10,8 +10,8 @@ module reuses.
 | 2 | Python Setup for Forecasting: uv, conda, VS Code and Jupyter (2027 Setup) | | [`INSTALL-uv.md`](INSTALL-uv.md), [`INSTALL-conda.md`](INSTALL-conda.md) |
 | 3 | Install Nixtla with uv: StatsForecast, MLForecast, NeuralForecast (2027 Setup) | | [`nixtla/INSTALL.md`](../nixtla/INSTALL.md) |
 | 4 | Keras on Google Colab: GPU Runtime and Backend (2027 Setup) | | [`INSTALL-keras.md`](INSTALL-keras.md) |
-| 5 | [Nixtla in Python: StatsForecast, MLForecast and NeuralForecast (One-Step, Multi-Step, Multi-Output)](https://youtu.be/TisaPDvNDG0) | | [`01_nixtla_three_horizons.ipynb`](../nixtla/01_nixtla_three_horizons.ipynb) ([README](../nixtla/README.md)) |
-| 6 | [StatsForecast vs MLForecast vs NeuralForecast: Forecast Horizons Explained Visually](https://youtu.be/Z4memzzEaWE) | | [the cheat sheet](../nixtla/README.md#the-cheat-sheet-same-word-different-model) |
+| 5 | [Nixtla in Python: StatsForecast, MLForecast, NeuralForecast at Three Horizons](https://youtu.be/TisaPDvNDG0) | | [`01_nixtla_three_horizons.ipynb`](../nixtla/01_nixtla_three_horizons.ipynb) ([README](../nixtla/README.md)) |
+| 6 | [StatsForecast vs MLForecast vs NeuralForecast: Horizons Explained Visually](https://youtu.be/Z4memzzEaWE) | | [the cheat sheet](../nixtla/README.md#the-cheat-sheet-same-word-different-model) |
 | 7 | Time Series Analysis in Python: ACF, PACF, ADF Test, Box-Cox, Explained Visually | | [`01_time_series_basics_nixtla.ipynb`](01_time_series_basics_nixtla.ipynb) |
 | 8 | Naive Forecast and Time Series Cross-Validation in Python, Explained Visually | | [`02_benchmarks_and_scoring.ipynb`](02_benchmarks_and_scoring.ipynb) |
 

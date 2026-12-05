@@ -6,7 +6,7 @@ three families of models, and whether a model can beat the stock market.
 
 | Part | Video | Slides | Notebook |
 |---|---|---|---|
-| 1 | [Time Series Basics: Trend, Seasonality, ACF, PACF, Stationarity, Explained Visually](https://youtu.be/W0-jVcG94ws) | [PDF](slides/module-01-part-1-time-series-basics.pdf) | |
+| 1 | [Time Series Basics: Seasonality, ACF, PACF, Stationarity, Explained Visually](https://youtu.be/W0-jVcG94ws) | [PDF](slides/module-01-part-1-time-series-basics.pdf) | |
 | 2 | [Forecasting Strategies: One-Step, Multi-Step, Multi-Output, Explained Visually](https://youtu.be/VVd1EK2X7Kc) | [PDF](slides/module-01-part-2-forecasting-strategies.pdf) | [`01_horizons_and_benchmarks.ipynb`](01_horizons_and_benchmarks.ipynb) |
 | 3 | [ARIMA vs Machine Learning vs Deep Learning for Time Series, Explained Visually](https://youtu.be/C_mw76NR15I) | [PDF](slides/module-01-part-3-arima-vs-ml-vs-dl.pdf) | [`01_random_forest_lags.ipynb`](../05-machine-learning-forecasting/01_random_forest_lags.ipynb), [`01_dense_network_lags.ipynb`](../06-deep-neural-networks/01_dense_network_lags.ipynb) |
 | 4 | [Can a Model Predict Stock Prices? The Random Walk, Explained Visually](https://youtu.be/tA652W1Y84o) | [PDF](slides/module-01-part-4-random-walk.pdf) | |
