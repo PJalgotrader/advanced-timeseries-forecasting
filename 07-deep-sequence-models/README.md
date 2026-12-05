@@ -9,12 +9,12 @@ alive, and then both in Python, on one monthly series and on real weather data.
 | 1 | [Dense Network vs RNN for Time Series, Explained Visually](https://youtu.be/_yhw1uck6vc) | [PDF](slides/module-07-part-1-dense-vs-rnn.pdf) | |
 | 2 | [RNN Explained Visually: Backpropagation Through Time and the Vanishing Gradient](https://youtu.be/TK9to_EfO3s) | [PDF](slides/module-07-part-2-rnn.pdf) | |
 | 3 | [LSTM Explained Visually: Gates, Cell State and the Vanishing Gradient](https://youtu.be/OackVDsytG4) | [PDF](slides/module-07-part-3-lstm.pdf) | |
-| 4 | [RNN and LSTM in Python: Forecasting a Time Series with Keras, Step by Step](https://youtu.be/X6PwdT5-V_Q) | | [`01_rnn_lstm_one_series.ipynb`](01_rnn_lstm_one_series.ipynb) |
-| 5 | [RNN vs LSTM vs GRU in Python: 7 Models on Real Weather Data in Keras](https://youtu.be/0fZhslU5JZQ) | | [`02_rnn_lstm_weather.ipynb`](02_rnn_lstm_weather.ipynb) |
+| 4 | [RNN and LSTM in Python: Forecasting a Time Series with Keras, Step by Step](https://youtu.be/X6PwdT5-V_Q) | [PDF](slides/module-07-part-4-rnn-lstm-python.pdf) | [`01_rnn_lstm_one_series.ipynb`](01_rnn_lstm_one_series.ipynb) |
+| 5 | [RNN vs LSTM vs GRU in Python: 7 Models on Real Weather Data in Keras](https://youtu.be/0fZhslU5JZQ) | [PDF](slides/module-07-part-5-rnn-lstm-gru-weather.pdf) | [`02_rnn_lstm_weather.ipynb`](02_rnn_lstm_weather.ipynb) |
 | Short | [27,000 weights lost to 513. Here is why.](https://youtube.com/shorts/7P5Hx8HmDdw) | | |
 
 **The slides** have one page per picture, in the order the video draws it, and every page links to its moment in the
-video. Parts 4 and 5 are code walkthroughs: their notebook is the material. **Each notebook** opens in Google Colab
+video; for Parts 4 and 5 that includes the code, as it appears on screen. **Each notebook** opens in Google Colab
 from the button at its top; what it needs to run is under "Running the notebooks" in the
 [main README](../README.md#running-the-notebooks).
 

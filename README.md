@@ -30,7 +30,7 @@ The theory for the two Module 7 notebooks is in three videos: dense network vs R
 
 ## Slides
 
-Every theory video has its slides as a PDF, in the `slides/` folder of its module: one page per picture, in the order
+Every video except the Shorts has its slides as a PDF, in the `slides/` folder of its module: one page per picture, in the order
 the video draws it, and every page links to its moment in the video. Each module folder also has a README that lists
 its videos, slides and notebooks together ([Module 1](01-time-series-data-and-models/README.md),
 [Module 2](02-toolbox-and-python-setup/README.md), [Module 7](07-deep-sequence-models/README.md), [Nixtla](nixtla/README.md)).
@@ -44,6 +44,8 @@ its videos, slides and notebooks together ([Module 1](01-time-series-data-and-mo
 | 7 | 1 | [Dense network vs RNN](07-deep-sequence-models/slides/module-07-part-1-dense-vs-rnn.pdf) | [Dense Network vs RNN for Time Series, Explained Visually](https://youtu.be/_yhw1uck6vc) |
 | 7 | 2 | [The RNN](07-deep-sequence-models/slides/module-07-part-2-rnn.pdf) | [RNN Explained Visually: Backpropagation Through Time and the Vanishing Gradient](https://youtu.be/TK9to_EfO3s) |
 | 7 | 3 | [The LSTM](07-deep-sequence-models/slides/module-07-part-3-lstm.pdf) | [LSTM Explained Visually: Gates, Cell State and the Vanishing Gradient](https://youtu.be/OackVDsytG4) |
+| 7 | 4 | [RNN and LSTM in Python](07-deep-sequence-models/slides/module-07-part-4-rnn-lstm-python.pdf) | [RNN and LSTM in Python: Forecasting a Time Series with Keras, Step by Step](https://youtu.be/X6PwdT5-V_Q) |
+| 7 | 5 | [RNN, LSTM and GRU on weather data](07-deep-sequence-models/slides/module-07-part-5-rnn-lstm-gru-weather.pdf) | [RNN vs LSTM vs GRU in Python: 7 Models on Real Weather Data in Keras](https://youtu.be/0fZhslU5JZQ) |
 
 ## Every notebook follows the same six steps
 
