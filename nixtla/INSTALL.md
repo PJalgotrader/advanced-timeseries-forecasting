@@ -12,6 +12,20 @@ lives here and not in the notebook.
 
 If something here no longer works, ask your coding agent to set it up (give it this file and your operating system).
 
+## uv or conda?
+
+| | uv | conda |
+|---|---|---|
+| What it installs | Python packages | Python packages, and software that is not Python (R, for example) |
+| The environment | inside the project folder (`.venv`) | in one central folder, under a name; many projects can share it |
+| Exact versions | written into a lock file (`uv.lock`), every time | only if you export them yourself |
+| These four packages, on my machine | 29 s | 66 s (9 s to create the environment, 57 s for pip) |
+| Use it when | everything you need is a Python package | you need software that is not Python, or your team already works in Anaconda |
+
+My pick for 2027 is uv: it is faster, and everyone gets the same versions. Everything this course needs is a Python
+package. conda still does the job, and its steps are below. The two times are from 2026-12-04 on Windows 11, both with
+the files already downloaded.
+
 ---
 
 ## With uv, in a project of your own
