@@ -32,10 +32,11 @@
 # cell after it. Anywhere else, set up the environment once (see the installation video) and skip it.
 
 # %%
-import sys
+import subprocess, sys
 
 if "google.colab" in sys.modules:   # Colab only: the Nixtla packages are not preinstalled there
-    # !pip install -q statsforecast mlforecast neuralforecast utilsforecast
+    subprocess.run([sys.executable, "-m", "pip", "install", "-q",
+                    "statsforecast", "mlforecast", "neuralforecast", "utilsforecast"], check=True)
     print("Installed. Now restart the session (Runtime > Restart session) and run the next cell.")
 else:
     print("Not on Colab: nothing to install here.")
