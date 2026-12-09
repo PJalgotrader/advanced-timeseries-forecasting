@@ -14,7 +14,7 @@ module reuses.
 | 6 | [StatsForecast vs MLForecast vs NeuralForecast: Horizons Explained Visually](https://youtu.be/mArRpPLPaz8) | [PDF](slides/module-02-part-6-nixtla-cheat-sheet.pdf) | [the cheat sheet](../nixtla/README.md#the-cheat-sheet-same-word-different-model) |
 | 7 | [Time Series Analysis in Python: ACF, PACF, ADF Test, Box-Cox, Explained Visually](https://youtu.be/wc0hSW5wao4) | [PDF](slides/module-02-part-7-time-series-basics-python.pdf) | [`01_time_series_basics_nixtla.ipynb`](01_time_series_basics_nixtla.ipynb) |
 | 8 | [Naive Forecast and Time Series Cross-Validation in Python, Explained Visually](https://youtu.be/w9d9c7GiCCw) | [PDF](slides/module-02-part-8-benchmarks.pdf) | [`02_benchmarks_and_scoring.ipynb`](02_benchmarks_and_scoring.ipynb) |
-| Short | Python setup for forecasting in 2027: one command (coming soon) | | |
+| Short | [Python setup for forecasting in 2027: one command](https://youtube.com/shorts/rveuZ5fMQe0) | | |
 
 **The slides** have one page per picture, in the order the video draws it, and every page links to its moment in the
 video. The videos are in the [Advanced Time Series Forecasting playlist](https://www.youtube.com/playlist?list=PLG1FN7Dkkeu8).
