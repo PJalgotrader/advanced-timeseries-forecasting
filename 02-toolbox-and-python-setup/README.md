@@ -18,7 +18,8 @@ module reuses.
 
 **The slides** have one page per picture, in the order the video draws it, and every page links to its moment in the
 video. The videos are in the [Advanced Time Series Forecasting playlist](https://www.youtube.com/playlist?list=PLG1FN7Dkkeu8).
-**Each notebook** opens in Google Colab from the button at its top.
+**Each notebook** opens in Google Colab from the button at its top; to run it on your own computer, see Parts 2 to 4 or
+[Running the notebooks](../README.md#running-the-notebooks).
 
 ## The toolbox, in one table
 
@@ -33,19 +34,6 @@ video. The videos are in the [Advanced Time Series Forecasting playlist](https:/
 
 One table shape runs through all of it: `unique_id`, `ds`, `y`, plus a frequency.
 
-## Setting up
-
-| Route | Guide |
-|---|---|
-| **uv** (the main one): install uv, get this folder, `uv sync` | [`INSTALL-uv.md`](INSTALL-uv.md) |
-| **conda**: three lines, the same exact versions | [`INSTALL-conda.md`](INSTALL-conda.md) |
-| **Keras** on your own computer (on the PyTorch backend) | [`INSTALL-keras.md`](INSTALL-keras.md) |
-| **Nixtla** in a project of your own | [`nixtla/INSTALL.md`](../nixtla/INSTALL.md) |
-| **Nothing to install** | the **Open in Colab** badge at the top of every notebook |
-
-The environment is described by three files at the top of this repository: `pyproject.toml` (the short list of
-packages), `uv.lock` (the exact versions, for uv) and `requirements.txt` (the same versions, for pip and conda).
-
 ## The two notebooks
 
 **[`01_time_series_basics_nixtla.ipynb`](01_time_series_basics_nixtla.ipynb)**: the ideas of Module 1, part 1, in
@@ -59,14 +47,6 @@ percent off over the whole year; naive is 9.5 percent off one step ahead. Then t
 guest model (AutoETS) joining the list.
 
 Both run in well under a minute, with no GPU.
-
-## Data
-
-- `data/airline_passengers.csv`: monthly international airline passengers, 1949 to 1960 (Box and Jenkins).
-- `data/apple_stock.csv`: Apple's daily closing price, adjusted for splits and dividends, for the 1,509 trading
-  days from 2018-01-02 to 2023-12-29. Downloaded from Yahoo Finance (with the `yfinance` package) in September 2026
-  and kept as one fixed file, so the notebooks give the same numbers on every run. Adjusted prices are revised when a
-  new dividend is paid, so a fresh download will differ slightly.
 
 ## Try it
 

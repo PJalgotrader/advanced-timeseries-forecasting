@@ -15,9 +15,7 @@ code, short enough to read from top to bottom. More models are added as the seri
 
 ## What is here
 
-One row per module. Each module folder has a README that lists its videos, slides and notebooks together. Every
-video except the Shorts has its slides as a PDF in the module's `slides/` folder: one page per picture, in the order
-the video draws it, and every page links to its moment in the video.
+One row per module. Each module's README lists its videos, slides (PDF) and notebooks.
 
 | Module | Videos |
 |---|---|
@@ -25,9 +23,8 @@ the video draws it, and every page links to its moment in the video.
 | **2. The toolbox and Python setup**<br>[`02-toolbox-and-python-setup/`](02-toolbox-and-python-setup/README.md) | 1. [Python libraries for forecasting](https://youtu.be/2-WtfeNgTV0)<br>2. [Python setup](https://youtu.be/sC9De8IzuVU)<br>3. [Install Nixtla with uv](https://youtu.be/OGGG62atn_4)<br>4. [Keras on Google Colab](https://youtu.be/WrWQkIySxSg)<br>5. [Nixtla in Python](https://youtu.be/TisaPDvNDG0)<br>6. [The Nixtla cheat sheet](https://youtu.be/mArRpPLPaz8)<br>7. [Time series basics in Python](https://youtu.be/wc0hSW5wao4)<br>8. [Benchmarks and scoring](https://youtu.be/w9d9c7GiCCw) |
 | **7. Deep sequence models**<br>[`07-deep-sequence-models/`](07-deep-sequence-models/README.md) | 1. [Dense network vs RNN](https://youtu.be/_yhw1uck6vc)<br>2. [The RNN](https://youtu.be/TK9to_EfO3s)<br>3. [The LSTM](https://youtu.be/OackVDsytG4)<br>4. [RNN and LSTM in Python](https://youtu.be/X6PwdT5-V_Q)<br>5. [RNN, LSTM and GRU on weather data](https://youtu.be/0fZhslU5JZQ) |
 
-Some notebooks sit in the folder of the topic they belong to: the two from Module 1, Part 3 in
-`05-machine-learning-forecasting/` (a random forest on lags) and `06-deep-neural-networks/` (a dense network on
-lags), and the Nixtla notebook of Module 2 in [`nixtla/`](nixtla/README.md), which grows with the modules.
+Some notebooks sit in the folder of their topic: Module 1, Part 3 in `05-machine-learning-forecasting/` and
+`06-deep-neural-networks/`, and Module 2's Nixtla notebook in [`nixtla/`](nixtla/README.md).
 
 ## Every notebook follows the same six steps
 
@@ -40,14 +37,11 @@ lags), and the Nixtla notebook of Module 2 in [`nixtla/`](nixtla/README.md), whi
    **multi-step** (a model fed its own forecasts) and **multi-output** (the whole horizon at once). Windows are cut with
    **Tx** values in and **Ty** values out.
 
-The models change from notebook to notebook. The steps do not. (The Module 1 notebook stops earlier on purpose: it is about the
-horizons and the benchmarks, with one small linear model.)
+The models change from notebook to notebook. The steps do not.
 
 ## Running the notebooks
 
-Setup changes every year, so it is not written into the notebooks. It lives next to them instead. **One environment
-runs every notebook here** (Python 3.13; the packages are listed in `pyproject.toml`, their exact versions in `uv.lock`
-and `requirements.txt`):
+**One environment runs every notebook here** (Python 3.13; exact versions in `uv.lock` and `requirements.txt`):
 
 | Route | Guide |
 |---|---|
@@ -56,14 +50,7 @@ and `requirements.txt`):
 | **Keras** on your own computer, for `07-deep-sequence-models/` (on the PyTorch backend) | [`02-toolbox-and-python-setup/INSTALL-keras.md`](02-toolbox-and-python-setup/INSTALL-keras.md) |
 | **Nixtla** in a project of your own | [`nixtla/INSTALL.md`](nixtla/INSTALL.md): uv first, then conda step by step for Mac and Windows (NVIDIA GPU too) |
 
-A smaller install also works for some folders: `01-time-series-data-and-models/`, `05-machine-learning-forecasting/`
-and `06-deep-neural-networks/` need only `numpy`, `pandas`, `matplotlib` and `scikit-learn`.
-
-No install at all: open a notebook on GitHub and click its **Open in Colab** badge. In short, a Module 7 notebook needs Python with `keras` and one of its backends (TensorFlow, PyTorch or JAX),
-`numpy`, `pandas` and `matplotlib`. Its second notebook is much faster with a GPU. The Nixtla notebook needs `statsforecast`, `mlforecast`, `neuralforecast`, `utilsforecast`, `scikit-learn` and PyTorch instead; on Colab, its install cell runs only there (restart the session after it). The folder's [README](nixtla/README.md) explains the three horizons, the Nixtla docs behind each, and the results.
-
-Each notebook prints its package versions in the first cell; the versions this course runs on are pinned in
-`uv.lock` and `requirements.txt`.
+No install at all: click a notebook's **Open in Colab** badge.
 
 ## Working with a coding assistant
 
@@ -75,22 +62,6 @@ Keras". Then check what comes back, every time:
 - **the split**: by time, never shuffled
 - **the baseline**: still there, and beaten
 - **the test data**: touched once, at the very end
-
-## For maintainers
-
-The notebooks are built from plain Python files in each folder's `src/`:
-
-```
-python tools/build_notebook.py 07-deep-sequence-models/src/01_rnn_lstm_one_series.py
-bash tools/run_notebook.sh 07-deep-sequence-models/01_rnn_lstm_one_series.ipynb <python> <kernel>
-```
-
-Edit the `src` file, build, run, and commit both, so that the saved outputs always belong to the code.
-
-Every notebook opens with the same header cell (banner, Colab button, the video, links):
-`python tools/notebook_header.py <notebook.ipynb> <video link>` adds or replaces it in the notebook and its `src` file
-without touching the saved outputs. The banner is `assets/header/banner.html`, rendered to `banner.png` with
-`node tools/render_banner.js`.
 
 ## Data
 
