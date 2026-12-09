@@ -62,21 +62,8 @@ and `06-deep-neural-networks/` need only `numpy`, `pandas`, `matplotlib` and `sc
 No install at all: open a notebook on GitHub and click its **Open in Colab** badge. In short, a Module 7 notebook needs Python with `keras` and one of its backends (TensorFlow, PyTorch or JAX),
 `numpy`, `pandas` and `matplotlib`. Its second notebook is much faster with a GPU. The Nixtla notebook needs `statsforecast`, `mlforecast`, `neuralforecast`, `utilsforecast`, `scikit-learn` and PyTorch instead; on Colab, its install cell runs only there (restart the session after it). The folder's [README](nixtla/README.md) explains the three horizons, the Nixtla docs behind each, and the results.
 
-Every Module 7 notebook prints its Keras version and backend in the first cell (the Nixtla notebook prints its four package versions, the Module 5 and 6 notebooks their scikit-learn version). Compare it with this table:
-
-| Last run | Python | Keras | Backend | Notes |
-|---|---|---|---|---|
-| 2026-11-20 | 3.12 | 3.15.1 | TensorFlow 2.21 | `07`, notebooks 01 and 02; Linux (WSL), NVIDIA RTX 4070. Notebook 01 takes about 20 minutes on a CPU; notebook 02 about 4 hours on the GPU (10 runs per fast model, and its two slow models) |
-| 2026-11-30 | 3.12 | (not used) | PyTorch 2.15, CPU | `nixtla/01`: statsforecast 2.1.1, mlforecast 1.1.0, neuralforecast 3.4.0, utilsforecast 0.2.17, scikit-learn 1.9.1; Windows, CPU, about 2 minutes |
-| 2026-12-01 | 3.12 | (not used) | PyTorch 2.15, CPU | `nixtla/01`: the same versions; Mac (Apple Silicon), CPU, about 1 minute (the saved outputs are from this run) |
-| 2026-12-02 | 3.12 | (not used) | (not used) | `01`, `05` and `06`: scikit-learn 1.9.1, numpy 2.5.3, pandas 3.0.5; Linux (WSL), CPU, under half a minute each |
-| 2026-12-04 | 3.13 | (not used) | (not used) | `02`, notebooks 01 and 02, in the uv environment: statsforecast 2.1.1, utilsforecast 0.2.17, coreforecast 0.0.20, statsmodels 0.15.0, pandas 2.3.3, numpy 2.5.5; Windows, CPU, under a minute each (the saved outputs are from this run) |
-| 2026-12-04 | 3.13 | (not used) | PyTorch 2.15, CPU | `nixtla/01` in the uv environment: runs from top to bottom unchanged; Windows, CPU, under 2 minutes (a check run: the saved outputs are still the Mac ones above) |
-| 2026-12-04 | 3.13 | 3.16.0 | PyTorch 2.15 (CUDA 13.2) | `07`, notebook 01, in the uv environment with `--extra gpu` and `KERAS_BACKEND=torch`: runs from top to bottom unchanged; Windows, NVIDIA RTX 4070, about 15 minutes. Its numbers were not compared with the TensorFlow run above, whose outputs are the saved ones |
-| 2026-12-05 | 3.13 | (not used) | (not used) | `02`, notebooks 01 and 02, in the uv environment on two Macs (Apple M4 and M1 Pro, macOS 27): the same versions, and the videos' numbers come out the same; CPU, under 10 seconds each (a check run: the saved outputs are still the Windows ones above) |
-
-An earlier version of notebook 01 (before the three horizons) also ran unchanged on Keras 2.14 with TensorFlow 2.14
-(Python 3.10).
+Each notebook prints its package versions in the first cell; the versions this course runs on are pinned in
+`uv.lock` and `requirements.txt`.
 
 ## Working with a coding assistant
 
