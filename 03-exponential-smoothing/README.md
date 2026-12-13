@@ -6,14 +6,14 @@ it prediction intervals, a likelihood, and a way to choose between models (AICc)
 
 | Part | Video | Slides | Notebook |
 |---|---|---|---|
-| 1 | Exponential Smoothing: from Moving Averages to SES | | |
-| 2 | Holt, Damped Trend and Holt-Winters | | |
-| 3 | ETS Models: from a Method to a Model | | |
-| 4 | Maximum Likelihood and AIC for ETS Models | | |
-| 5 | Exponential Smoothing in Python with StatsForecast: SES, Holt, Holt-Winters | | [`01_exponential_smoothing_methods.ipynb`](01_exponential_smoothing_methods.ipynb) |
-| 6 | ETS and AutoETS in Python with StatsForecast | | [`02_ets_and_autoets.ipynb`](02_ets_and_autoets.ipynb) |
+| 1 | Exponential Smoothing and SES, Explained Visually (coming soon) | | |
+| 2 | Holt, Damped Trend and Holt-Winters, Explained Visually (coming soon) | | |
+| 3 | ETS Models and Prediction Intervals, Explained Visually (coming soon) | | |
+| 4 | Maximum Likelihood Estimation and AIC, Explained Visually (coming soon) | | |
+| 5 | Exponential Smoothing in Python with StatsForecast: SES, Holt, Holt-Winters (coming soon) | | [`01_exponential_smoothing_methods.ipynb`](01_exponential_smoothing_methods.ipynb) |
+| 6 | ETS and AutoETS in Python with StatsForecast: AICc, Prediction Intervals (coming soon) | | [`02_ets_and_autoets.ipynb`](02_ets_and_autoets.ipynb) |
 
-The video links and slides are added when the videos are public. The videos are in the
+**Coming soon:** the videos go public on Thursday, December 17, 2026; the video links and slides are added that day. The videos are in the
 [Advanced Time Series Forecasting playlist](https://www.youtube.com/playlist?list=PLG1FN7Dkkeu8). **Each notebook**
 opens in Google Colab from the button at its top; to run it on your own computer, see Module 2, parts 2 and 3, or
 [Running the notebooks](../README.md#running-the-notebooks).
